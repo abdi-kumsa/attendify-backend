@@ -1,0 +1,68 @@
+
+
+
+### Register NEW Student  
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Security Student",
+  "email": "security@student.com",
+  "password": "student123",
+  "role": "student",
+  "studentId": "SEC001",
+  "department": "Computer Science"
+}
+
+
+
+### Student tries to create session (should FAIL)
+POST http://localhost:5000/api/attendance/session
+Content-Type: application/json
+Authorization: Bearer PASTE_STUDENT_TOKEN_HERE
+
+{
+  "classTitle": "Student Trying to Create",
+  "durationMinutes": 5
+}
+
+
+### Login Student (get FRESH token)  
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "security@student.com", 
+  "password": "student123"
+}
+
+### Register BRAND NEW Teacher
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Fresh Teacher",
+  "email": "fresh@school.com",
+  "password": "simple123",
+  "role": "teacher", 
+  "department": "Computer Science"
+}
+
+### Login NEW Teacher
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "fresh@school.com",
+  "password": "simple123"
+}
+
+### Create Attendance Session (with FRESH teacher token)
+POST http://localhost:5000/api/attendance/session
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MDM3Nzc1Y2M5YTgzZjdjZmViOGI4MSIsImlhdCI6MTc2MTgzNDg4MSwiZXhwIjoxNzY5NjEwODgxfQ.Tempfr420sQ9hrgNV59xiUhiVcPxYSYKKQB4A1YE_EY
+
+{
+  "classTitle": "Advanced Security Class",
+  "durationMinutes": 5
+}
